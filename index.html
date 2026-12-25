@@ -208,7 +208,7 @@ function renderHeader(){
       '<button class="chip'+(wl?' on':'')+'" data-act="wrong">✕ <b>'+wl+'</b></button>';
   } else if (view.name==='topic') {
     var tt = topicLabel(view.topic);
-    mid = '<div class="hspace"></div><div class="chip" style="cursor:default"><span class="num"><b>'+
+    mid = '<div class="hspace"></div><div class="chip" style="cursor:default">تم <span class="num"><b>'+
       ar(topicDone(tt))+'</b> / '+ar(topicWeight(tt))+'</span></div>';
   }
   h.innerHTML = left + mid;
@@ -223,8 +223,12 @@ function renderFooter(){
     return;
   }
   var t = topicLabel(view.topic), n = t.items.length;
+  var start = 1, tw = topicWeight(t);
+  for (var i = 0; i < view.idx; i++) start += t.items[i].w;
+  var end = start + t.items[view.idx].w - 1;
+  var posTxt = (end > start) ? (ar(start) + '–' + ar(end)) : ar(start);
   f.innerHTML = '<button class="btn ghost" data-act="prev"'+(view.idx===0?' disabled':'')+'>السابق</button>' +
-    '<div class="pos num">'+ar(view.idx+1)+' / '+ar(n)+'</div>' +
+    '<div class="pos">سؤال <span class="num">'+posTxt+'</span> من <span class="num">'+ar(tw)+'</span></div>' +
     '<div class="sp"></div>' +
     '<button class="btn" data-act="next">'+(view.idx===n-1?'إنهاء':'التالي')+'</button>';
 }
