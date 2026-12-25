@@ -466,8 +466,8 @@ function renderSummary(){
   var m = document.getElementById('main');
   var w = topicWeight(t), d = topicDone(t), p = w? Math.round(d/w*100):0;
   var wrongHere = t.items.filter(function(it){ var st=S.s[it.id]; return st && !st.ok; });
-  var html = '<div class="band"><span class="sl l">///</span><h1>خلصت '+esc(t.short.split(' ').slice(0,2).join(' '))+'</h1>' +
-    '<p>'+esc(t.ar)+'</p><span class="sl r">///</span></div>' +
+  var html = '<div class="band"><span class="sl l">///</span><h1 style="font-family:var(--rq);font-size:19px">خلصت '+esc(t.ar)+'</h1>' +
+    '<p>'+esc(t.short)+'</p><span class="sl r">///</span></div>' +
     '<div class="sub"><span>صح '+d+' من '+w+'</span><span>'+p+'%</span></div>' +
     '<div class="bar"><i style="width:'+p+'%"></i></div>';
   if (!wrongHere.length) {
