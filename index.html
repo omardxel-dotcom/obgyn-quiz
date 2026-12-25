@@ -169,6 +169,7 @@ function wrongList(){ var a=[]; CARDS.forEach(function(c){ var st=S.s[c.id]; if(
 function starList(){ var a=[]; CARDS.forEach(function(c){ if(S.star[c.id]) a.push(c); }); return a; }
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 function ar(n){ return String(n); }
+function num(v){ return '<span class="num">'+v+'</span>'; }
 function typeLabel(ty){ return {mcq:'MCQ', tf:'TRUE / FALSE', match:'MATCHING', essay:'ESSAY'}[ty]||ty; }
 function topicLabel(n){ var t=T[n-1]; return t; }
 function countLine(t){
@@ -234,7 +235,7 @@ function renderHome(){
   var d = doneWeight();
   var html = '<div class="band"><span class="sl l">///</span><h1>Quiz — نسا</h1>' +
     '<p>اختيار من متعدد · صح وخطأ · توصيل · مقالي</p><span class="sl r">///</span></div>' +
-    '<div class="sub"><span>تم ' + d + ' من ' + TOTALW + '</span><span>' + Math.round(d/TOTALW*100) + '%</span></div>' +
+    '<div class="sub"><span>تم ' + num(d) + ' من ' + num(TOTALW) + '</span><span class="num">' + Math.round(d/TOTALW*100) + '%</span></div>' +
     '<div class="bar"><i style="width:' + (d/TOTALW*100) + '%"></i></div>' +
     '<div class="tlist">';
   T.forEach(function(t){
@@ -372,7 +373,7 @@ function gradeMatch(){
   var st = S.s[it.id] || {tries:0}; st.tries=(st.tries||0)+1; st.ok=ok; S.s[it.id]=st;
   if (!ok && !S.star[it.id]) { S.star[it.id]=1; var sb=document.querySelector('.star'); if(sb){sb.classList.add('on');sb.textContent='★';} }
   save();
-  fbBox(ok?'good':'bad', ok? 'صح ✓ كل التوصيلات مظبوطة' : ('غلط ✗ — '+right+' من '+it.rows.length+' مظبوط'),
+  fbBox(ok?'good':'bad', ok? 'صح ✓ كل التوصيلات مظبوطة' : ('غلط ✗ — '+num(right)+' من '+num(it.rows.length)+' مظبوط'),
     ok? '' : 'شوف الصح جنب كل عنصر، والسؤال اتعلّم عليه ★');
   renderHeader();
 }
@@ -427,7 +428,7 @@ function gradeEssay(){
     return '<li><i>'+(r.ok?'✓':'✗')+'</i><span>'+esc(r.t)+'</span></li>';
   }).join('');
   f.innerHTML = '<div class="fb '+(pass?'good':'bad')+'">' +
-    '<div>'+(pass? 'إجابتك مغطية المعنى ✓' : 'إجابتك ناقصة ✗') + ' — ' + covered + ' من ' + total + ' نقطة</div>' +
+    '<div>'+(pass? 'إجابتك مغطية المعنى ✓' : 'إجابتك ناقصة ✗') + ' — ' + num(covered) + ' من ' + num(total) + ' نقطة</div>' +
     '<div class="why">' + (pass? 'المعنى الأساسي موجود.' : 'النقط اللي فاتتك معلّمة ✗ تحت.') + '</div>' +
     '<ul>' + list + '</ul>' +
     '<div class="model"><div class="h">MODEL ANSWER</div>' +
@@ -468,7 +469,7 @@ function renderSummary(){
   var wrongHere = t.items.filter(function(it){ var st=S.s[it.id]; return st && !st.ok; });
   var html = '<div class="band"><span class="sl l">///</span><h1 style="font-family:var(--rq);font-size:19px">خلصت '+esc(t.ar)+'</h1>' +
     '<p>'+esc(t.short)+'</p><span class="sl r">///</span></div>' +
-    '<div class="sub"><span>صح '+d+' من '+w+'</span><span>'+p+'%</span></div>' +
+    '<div class="sub"><span>صح '+num(d)+' من '+num(w)+'</span><span class="num">'+p+'%</span></div>' +
     '<div class="bar"><i style="width:'+p+'%"></i></div>';
   if (!wrongHere.length) {
     html += '<div class="empty">مفيش ولا غلطة في الموضوع ده.<br>عاش 👌</div>';
@@ -485,7 +486,7 @@ function renderSummary(){
   html += '<div style="display:flex;gap:8px;margin-top:14px">' +
     '<button class="btn" data-act="wrong" style="flex:1">صفحة الأخطاء ('+wrongList().length+')</button>' +
     '<button class="btn ghost" data-act="home" style="flex:0 0 auto">الموضوعات</button></div>';
-  html += '<div class="foot-note" style="padding-top:12px">'+doneWeight()+' / '+TOTALW+' على مستوى البنك</div>';
+  html += '<div class="foot-note" style="padding-top:12px"><span class="num">'+doneWeight()+' / '+TOTALW+'</span> على مستوى البنك</div>';
   m.innerHTML = html; m.scrollTop = 0;
 }
 function prev(){ if (view.idx>0){ view.idx--; S.pos[view.topic]=view.idx; save(); renderTopic(); } }
@@ -516,7 +517,7 @@ function renderList(kind){
         '<div class="qq">'+esc(c.ty==='match'? ('Matching — '+c.q) : c.q)+'</div>' + sub + '</div>';
     });
   }
-  html += '<div class="foot-note" style="padding-top:12px">'+list.length+' سؤال</div>';
+  html += '<div class="foot-note" style="padding-top:12px">'+num(list.length)+' سؤال</div>';
   m.innerHTML = html;
   m.scrollTop = 0;
 }
