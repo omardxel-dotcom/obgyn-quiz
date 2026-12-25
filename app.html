@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FDF7EA">
+<title>نسا · Quiz — OBGYN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600&family=Quicksand:wght@400;500;600;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FDF7EA; --ink:#2B2622; --acc:#B4402F; --mut:#6E5F4E; --purp:#DCCDF0;
+  --ok:#2E7D5B; --bad:#B4402F; --rule:rgba(43,38,34,.18); --soft:rgba(43,38,34,.05);
+  --fd:'Fredoka','Quicksand',sans-serif; --qs:'Quicksand',system-ui,sans-serif; --rq:'Aref Ruqaa',serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--cream);color:var(--ink);font-family:var(--qs);font-size:15px;
+  padding:8px;height:100dvh;overflow:hidden;overscroll-behavior:none}
+#frame{position:relative;height:calc(100dvh - 16px);border:1px solid var(--ink);border-radius:16px;
+  display:flex;flex-direction:column;overflow:hidden;background:var(--cream)}
+/* header */
+header{display:flex;align-items:center;gap:8px;padding:9px 12px 8px;border-bottom:1px solid var(--rule);flex:0 0 auto}
+.brand{display:flex;flex-direction:column;line-height:1}
+.brand b{font-family:var(--rq);font-size:22px;font-weight:700}
+.brand span{font-family:var(--fd);font-size:8.5px;letter-spacing:.22em;color:var(--mut);margin-top:2px}
+.hspace{flex:1}
+.chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--rule);border-radius:999px;
+  padding:4px 9px;font-family:var(--fd);font-size:11px;color:var(--mut);background:transparent;cursor:pointer}
+.chip.on{border-color:var(--ink);color:var(--ink)}
+.chip b{font-weight:600;color:var(--ink)}
+.num{direction:ltr;unicode-bidi:isolate;display:inline-block}
+/* scroll area */
+main{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 12px 4px}
+main.tight{padding:10px 12px 2px;overflow-y:auto}
+/* home */
+.band{position:relative;background:var(--purp);border:1px solid var(--ink);border-radius:999px;
+  padding:9px 34px;text-align:center;margin:2px 0 10px}
+.band h1{margin:0;font-family:var(--fd);font-weight:500;font-size:19px;letter-spacing:.01em}
+.band p{margin:2px 0 0;font-size:11.5px;color:var(--ink);opacity:.8}
+.band .sl{position:absolute;top:50%;transform:translateY(-52%);font-family:var(--fd);font-size:12px;opacity:.85}
+.band .sl.l{left:9px} .band .sl.r{right:9px}
+.sub{display:flex;justify-content:space-between;align-items:center;margin:0 2px 8px;font-size:11.5px;color:var(--mut)}
+.bar{height:6px;border-radius:99px;background:var(--soft);overflow:hidden;border:1px solid var(--rule)}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .3s}
+.bar.purple i{background:#8E6FB0}
+/* topic rows */
+.tlist{display:flex;flex-direction:column;gap:7px;margin-top:12px}
+.trow{display:flex;align-items:center;gap:10px;border:1px solid var(--rule);border-radius:12px;padding:9px 11px;
+  background:#fff8;cursor:pointer;transition:.15s}
+.trow:active{transform:scale(.995);background:#fff}
+.tnum{flex:0 0 26px;height:26px;border-radius:50%;border:1px solid var(--ink);display:flex;align-items:center;
+  justify-content:center;font-family:var(--fd);font-size:12px}
+.tbody{flex:1;min-width:0}
+.tbody b{display:block;font-family:var(--rq);font-weight:400;font-size:15px;line-height:1.35}
+.tbody span{display:block;font-family:var(--fd);font-size:9.5px;letter-spacing:.09em;color:var(--mut);margin-top:1px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbody .cnt{font-size:10.5px;color:var(--mut);margin-top:3px;font-family:var(--qs)}
+.tprog{flex:0 0 40px;text-align:left;font-family:var(--fd);font-size:10px;color:var(--mut)}
+.tprog .ring{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:9.5px;color:var(--ink);border:2px solid var(--rule)}
+/* card */
+.qhead{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.tag{font-family:var(--fd);font-size:9.5px;letter-spacing:.12em;padding:3px 7px;border-radius:6px;
+  background:var(--purp);border:1px solid var(--ink)}
+.tag.tf{background:#E8F0DA} .tag.case{background:#F3E4F7} .tag.match{background:#FBE6D4} .tag.essay{background:#E4EAF7}
+.qid{font-family:var(--fd);font-size:10px;color:var(--mut);letter-spacing:.06em}
+.star{margin-inline-start:auto;background:none;border:1px solid var(--rule);border-radius:999px;width:30px;height:30px;
+  display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;color:#B9A98F}
+.star.on{color:#C98A2B;border-color:#C98A2B;background:#FBF0DA}
+.qtext{font-family:var(--qs);font-weight:600;font-size:15.5px;line-height:1.45;direction:ltr;text-align:left;
+  margin:2px 0 10px;unicode-bidi:plaintext}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opt{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--rule);border-radius:11px;padding:9px 10px;
+  background:#fff9;cursor:pointer;direction:ltr;text-align:left;font-size:14px;line-height:1.4;transition:.12s}
+.opt .l{font-family:var(--fd);font-size:11px;flex:0 0 16px;color:var(--mut);padding-top:2px}
+.opt .t{flex:1;min-width:0}
+.opt .m{flex:0 0 16px;text-align:center;font-size:13px}
+.opt.sel{border-color:var(--ink);background:#fff}
+.opt.ok{border-color:var(--ok);background:#EAF4EE}
+.opt.ok .m{color:var(--ok)} .opt.ok .l{color:var(--ok)}
+.opt.bad{border-color:var(--bad);background:#FBEDEA}
+.opt.bad .m{color:var(--bad)}
+.opt.dim{opacity:.5}
+/* matching */
+.mrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid var(--rule);border-radius:11px;padding:7px 9px;margin-bottom:7px;background:#fff9}
+.mrow .mt{flex:1;min-width:0;direction:ltr;text-align:left;font-size:13.5px;line-height:1.35}
+.mrow select{flex:0 0 62px;font-family:var(--fd);font-size:12px;padding:6px 4px;border-radius:8px;
+  border:1px solid var(--rule);background:var(--cream);color:var(--ink);direction:ltr}
+.mrow.ok{border-color:var(--ok);background:#EAF4EE} .mrow.bad{border-color:var(--bad);background:#FBEDEA}
+.mkey{flex:0 0 100%;font-size:10.5px;color:var(--acc);margin-top:1px;direction:ltr;text-align:left}
+.mopt{font-size:11px;color:var(--mut);line-height:1.5;margin:6px 0 9px;padding:8px 10px;border:1px dashed var(--rule);
+  border-radius:10px;direction:ltr;text-align:left}
+.mopt b{font-family:var(--fd);color:var(--ink);font-size:10.5px}
+/* essay */
+textarea{width:100%;min-height:104px;border:1px solid var(--rule);border-radius:11px;padding:10px;font-family:var(--qs);
+  font-size:14px;line-height:1.45;background:#fff9;color:var(--ink);resize:vertical;direction:ltr;text-align:left}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--ink);
+  border-radius:999px;padding:9px 18px;font-family:var(--fd);font-size:13px;background:var(--ink);color:var(--cream);
+  cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
+.btn:disabled{opacity:.4;cursor:default}
+/* feedback */
+.fb{margin-top:10px;border-radius:11px;padding:9px 11px;font-size:12.5px;line-height:1.55;border:1px solid var(--rule);background:#fff8}
+.fb.good{border-color:var(--ok);background:#EAF4EE}
+.fb.bad{border-color:var(--bad);background:#FBEDEA}
+.fb .why{margin-top:4px;color:var(--mut);font-size:11.5px}
+.fb ul{margin:6px 0 0;padding:0;list-style:none}
+.fb li{display:flex;gap:6px;font-size:11.5px;line-height:1.45;direction:ltr;text-align:left;margin-bottom:2px}
+.fb li i{font-style:normal;flex:0 0 12px}
+.model{margin-top:8px;border-top:1px dashed var(--rule);padding-top:7px}
+.model .h{font-family:var(--fd);font-size:10px;letter-spacing:.1em;color:var(--mut);margin-bottom:4px}
+.model p{margin:0 0 4px;font-size:12.5px;line-height:1.5;direction:ltr;text-align:left}
+.model p.b{padding-inline-start:10px;position:relative}
+.model p.b::before{content:"•";position:absolute;left:0;color:var(--acc)}
+.note{margin-top:8px;font-size:11px;color:var(--mut);border-inline-start:2px solid var(--purp);padding-inline-start:8px;direction:ltr;text-align:left}
+/* footer */
+footer{flex:0 0 auto;border-top:1px solid var(--rule);padding:8px 12px;display:flex;align-items:center;gap:8px;
+  background:var(--cream)}
+footer .pos{font-family:var(--fd);font-size:11px;color:var(--mut);letter-spacing:.04em}
+footer .sp{flex:1}
+/* list pages */
+.lrow{border:1px solid var(--rule);border-radius:11px;padding:9px 10px;margin-bottom:7px;background:#fff8;cursor:pointer}
+.lrow .top{display:flex;gap:6px;align-items:center;margin-bottom:3px}
+.lrow .qq{font-size:12.5px;line-height:1.4;direction:ltr;text-align:left;color:var(--ink);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lrow .ans{font-size:11px;color:var(--mut);margin-top:3px;direction:ltr;text-align:left}
+.lrow .ans b{color:var(--ok);font-weight:600}
+.empty{text-align:center;color:var(--mut);font-size:12.5px;padding:26px 10px;line-height:1.7}
+.maro{margin:14px 0 6px;border:1px solid var(--ink);background:var(--purp);border-radius:12px;padding:10px 12px;text-align:center}
+.maro b{font-family:var(--fd);font-size:14px;letter-spacing:.06em}
+.maro span{display:block;font-size:11px;margin-top:3px;color:var(--ink);opacity:.85}
+.maro em{display:block;font-family:var(--rq);font-style:normal;font-size:11.5px;margin-top:4px;opacity:.9}
+.foot-note{text-align:center;font-size:10px;color:var(--mut);padding:6px 0 2px}
+.back{background:none;border:1px solid var(--rule);border-radius:999px;width:30px;height:30px;font-size:14px;
+  cursor:pointer;color:var(--ink);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+</style>
+</head>
+<body>
+<div id="frame">
+  <header id="hdr"></header>
+  <main id="main"></main>
+  <footer id="ftr"></footer>
+</div>
+<script>const DATA = __DATA_JSON__;</script>
+<script>
+(function(){
+"use strict";
+var KEY = 'obgyn507.v1';
+var S = {s:{}, star:{}, pos:{}};
+try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw);
+  S.s = o.s||{}; S.star = o.star||{}; S.pos = o.pos||{}; } } catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+
+var T = DATA.topics;
+var CARDS = [];  // flat list with topic ref
+T.forEach(function(t){ t.items.forEach(function(it, i){ it._t = t.n; it._i = i; CARDS.push(it); }); });
+var BYID = {}; CARDS.forEach(function(c){ BYID[c.id] = c; });
+var TOTALW = 0; T.forEach(function(t){ t.items.forEach(function(it){ TOTALW += it.w; }); });
+
+var view = {name:'home', topic:null, idx:0};
+var cur = {answered:false, picked:null, sel:{}, res:null, caseSel:{}, caseDone:false};
+
+function topicWeight(t){ var w=0; t.items.forEach(function(it){ w += it.w; }); return w; }
+function topicDone(t){ var w=0; t.items.forEach(function(it){ var st=S.s[it.id]; if(st && st.ok) w += it.w; }); return w; }
+function doneWeight(){ var w=0; for (var k in S.s) { if (S.s[k].ok && BYID[k]) w += BYID[k].w; } return w; }
+function wrongList(){ var a=[]; CARDS.forEach(function(c){ var st=S.s[c.id]; if(st && !st.ok) a.push(c); }); return a; }
+function starList(){ var a=[]; CARDS.forEach(function(c){ if(S.star[c.id]) a.push(c); }); return a; }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function ar(n){ return String(n); }
+function num(v){ return '<span class="num">'+v+'</span>'; }
+function typeLabel(ty){ return {mcq:'MCQ', tf:'TRUE / FALSE', match:'MATCHING', essay:'ESSAY', case:'CASE · MCQ'}[ty]||ty; }
+function topicLabel(n){ var t=T[n-1]; return t; }
+function countLine(t){
+  var c={mcq:0,tf:0,match:0,essay:0}, w={mcq:0,tf:0,match:0,essay:0};
+  t.items.forEach(function(i){ var k=i.ty==='case'?'mcq':i.ty; c[k]++; w[k]+=i.w; });
+  var bits=[];
+  if(w.mcq) bits.push(w.mcq+' MCQ');
+  if(w.tf) bits.push(w.tf+' صح/خطأ');
+  if(w.match) bits.push(w.match+' توصيل');
+  if(w.essay) bits.push(w.essay+' مقالي');
+  return bits.join(' · ');
+}
+
+/* ---------- header ---------- */
+function renderHeader(){
+  var h = document.getElementById('hdr');
+  var wl = wrongList().length, sl = starList().length;
+  var left = '';
+  if (view.name === 'home') {
+    left = '<div class="brand"><b>نسا</b><span>OBGYN · QUIZ</span></div>';
+  } else if (view.name==='summary') {
+    left = '<button class="back" data-act="home">→</button>' +
+      '<div class="brand"><b style="font-size:16px">ملخص الموضوع</b><span>TOPIC SUMMARY</span></div>';
+  } else if (view.name==='topic') {
+    left = '<button class="back" data-act="home">→</button>' +
+      '<div class="brand"><b style="font-size:16px">'+esc(topicLabel(view.topic).ar)+'</b>' +
+      '<span>'+esc(topicLabel(view.topic).short)+'</span></div>';
+  } else {
+    left = '<button class="back" data-act="home">→</button>' +
+      '<div class="brand"><b style="font-size:16px">'+(view.name==='wrong'?'الأخطاء':'النجوم')+'</b><span>'+(view.name==='wrong'?'MISTAKES':'STARRED')+'</span></div>';
+  }
+  var mid = '';
+  if (view.name === 'home') {
+    mid = '<div class="hspace"></div>' +
+      '<button class="chip" data-act="stars">★ <b>'+sl+'</b></button>' +
+      '<button class="chip'+(wl?' on':'')+'" data-act="wrong">✕ <b>'+wl+'</b></button>';
+  } else if (view.name==='topic') {
+    var tt = topicLabel(view.topic);
+    mid = '<div class="hspace"></div><div class="chip" style="cursor:default">تم <span class="num"><b>'+
+      ar(topicDone(tt))+'</b> / '+ar(topicWeight(tt))+'</span></div>';
+  }
+  h.innerHTML = left + mid;
+}
+
+/* ---------- footer ---------- */
+function renderFooter(){
+  var f = document.getElementById('ftr');
+  if (view.name !== 'topic') {
+    f.innerHTML = '<div class="pos">507 سؤال · ٩ موضوعات</div><div class="sp"></div>' +
+      '<div class="pos num">'+doneWeight()+' / '+TOTALW+'</div>';
+    return;
+  }
+  var t = topicLabel(view.topic), n = t.items.length;
+  var start = 1, tw = topicWeight(t);
+  for (var i = 0; i < view.idx; i++) start += t.items[i].w;
+  var end = start + t.items[view.idx].w - 1;
+  var posTxt = (end > start) ? (ar(start) + '–' + ar(end)) : ar(start);
+  f.innerHTML = '<button class="btn ghost" data-act="prev"'+(view.idx===0?' disabled':'')+'>السابق</button>' +
+    '<div class="pos">سؤال <span class="num">'+posTxt+'</span> من <span class="num">'+ar(tw)+'</span></div>' +
+    '<div class="sp"></div>' +
+    '<button class="btn" data-act="next">'+(view.idx===n-1?'إنهاء':'التالي')+'</button>';
+}
+
+/* ---------- home ---------- */
+function renderHome(){
+  var m = document.getElementById('main');
+  var d = doneWeight();
+  var html = '<div class="band"><span class="sl l">///</span><h1>Quiz</h1>' +
+    '<p>اختيار من متعدد · صح وخطأ · توصيل · مقالي</p><span class="sl r">///</span></div>' +
+    '<div class="sub"><span>تم ' + num(d) + ' من ' + num(TOTALW) + '</span><span class="num">' + Math.round(d/TOTALW*100) + '%</span></div>' +
+    '<div class="bar"><i style="width:' + (d/TOTALW*100) + '%"></i></div>' +
+    '<div class="tlist">';
+  T.forEach(function(t){
+    var w = topicWeight(t), dn = topicDone(t), p = w? Math.round(dn/w*100):0;
+    html += '<div class="trow" data-act="open" data-t="'+t.n+'">' +
+      '<div class="tnum">'+t.n+'</div>' +
+      '<div class="tbody"><b>'+esc(t.ar)+'</b><span>'+esc(t.short)+'</span>' +
+      '<div class="cnt">'+countLine(t)+'</div></div>' +
+      '<div class="tprog"><div class="ring">'+p+'%</div></div></div>';
+  });
+  html += '</div>';
+  var wl = wrongList().length, sl = starList().length;
+  html += '<div class="tlist" style="margin-top:12px">' +
+    '<div class="trow" data-act="wrong"><div class="tnum" style="border-color:var(--acc);color:var(--acc)">✕</div>' +
+    '<div class="tbody"><b style="font-family:var(--qs);font-weight:700;font-size:13.5px">صفحة الأخطاء</b>' +
+    '<div class="cnt">'+wl+' سؤال غلط في كل الموضوعات</div></div><div class="tprog">‹</div></div>' +
+    '<div class="trow" data-act="stars"><div class="tnum" style="border-color:#C98A2B;color:#C98A2B">★</div>' +
+    '<div class="tbody"><b style="font-family:var(--qs);font-weight:700;font-size:13.5px">الأسئلة المعلّمة</b>' +
+    '<div class="cnt">'+sl+' سؤال</div></div><div class="tprog">‹</div></div></div>';
+  html += '<div class="maro"><b>maromafiaa</b>' +
+    '<span>اجتهاد طالب، وليس إصدارًا رسميًا</span>' +
+    '<em>مذاكرة شخصية · ٥٠٧ أسئلة · تسعة موضوعات</em></div>';
+  html += '<div class="foot-note"><span data-act="reset" style="text-decoration:underline;cursor:pointer">تصفير التقدم</span></div>';
+  m.innerHTML = html;
+  m.scrollTop = 0;
+}
+
+/* ---------- topic ---------- */
+function cardState(id){ return S.s[id] || null; }
+
+function renderTopic(){
+  var t = topicLabel(view.topic);
+  var it = t.items[view.idx];
+  var m = document.getElementById('main');
+  cur = {answered:false, picked:null, sel:{}, res:null, caseSel:{}, caseDone:false};
+  var st = cardState(it.id);
+  var _w = topicWeight(t), _d = topicDone(t);
+  var html = '<div class="bar purple" style="margin:0 0 10px"><i style="width:'+(_w? (_d/_w*100):0)+'%"></i></div>' +
+    '<div class="qhead">' +
+    '<span class="tag '+it.ty+'">'+typeLabel(it.ty)+'</span>' +
+    '<span class="qid">'+esc(it.id)+'</span>' +
+    '<button class="star'+(S.star[it.id]?' on':'')+'" data-act="star">'+(S.star[it.id]?'★':'☆')+'</button>' +
+    '</div>';
+  if (it.ty === 'match') html += '<div class="qtext" style="font-size:14px;font-weight:600">Matching — '+esc(it.q)+'</div>';
+  else html += '<div class="qtext">'+esc(it.q)+'</div>';
+
+  if (it.ty === 'mcq' || it.ty === 'tf') {
+    html += '<div class="opts">';
+    it.o.forEach(function(o, i){
+      html += '<div class="opt" data-act="pick" data-i="'+i+'"><span class="l">'+o[0]+'</span>' +
+        '<span class="t">'+esc(o[1])+'</span><span class="m"></span></div>';
+    });
+    html += '</div>';
+  } else if (it.ty === 'case') {
+    it.subs.forEach(function(sb, si){
+      html += '<div style="margin:12px 0 5px;font-weight:600;font-size:13.5px;direction:ltr;text-align:left">'+
+        esc(sb.l)+') '+esc(sb.text)+'</div><div class="opts" data-sub="'+si+'">';
+      sb.o.forEach(function(o, oi){
+        html += '<div class="opt" data-act="casepick" data-s="'+si+'" data-i="'+oi+'"><span class="l">'+o[0]+'</span>' +
+          '<span class="t">'+esc(o[1])+'</span><span class="m"></span></div>';
+      });
+      html += '</div>';
+    });
+  } else if (it.ty === 'match') {
+    html += '<div class="mopt">';
+    it.opts.forEach(function(o){ html += '<div><b>'+o[0]+'</b> '+esc(o[1])+'</div>'; });
+    html += '</div>';
+    it.rows.forEach(function(r, i){
+      html += '<div class="mrow" data-row="'+i+'"><div class="mt">'+esc(r.text)+'</div>' +
+        '<select data-act="sel" data-i="'+i+'"><option value="">—</option>' +
+        it.opts.map(function(o){ return '<option value="'+o[0]+'">'+o[0]+'</option>'; }).join('') +
+        '</select></div>';
+    });
+    html += '<div style="margin-top:8px"><button class="btn" data-act="checkmatch">تحقق</button></div>';
+  } else {
+    html += '<textarea id="essay" placeholder="اكتب إجابتك هنا بالإنجليزي…"></textarea>' +
+      '<div style="margin-top:8px"><button class="btn" data-act="checkessay">تحقق من الإجابة</button></div>';
+  }
+  html += '<div id="fb"></div>';
+  if (it.note) html += '<div class="note" id="note" style="display:none">'+esc(it.note)+'</div>';
+  m.innerHTML = html;
+  m.scrollTop = 0;
+  view.posWeight = (function(){ var w=0; for(var i=0;i<view.idx;i++) w+=t.items[i].w; return w; })();
+  if (st && st.ok) showPrevCorrect(it);
+  renderHeader(); renderFooter();
+}
+
+function fbBox(cls, title, why){
+  var f = document.getElementById('fb');
+  f.innerHTML = '<div class="fb '+cls+'"><div>'+title+'</div>' + (why? '<div class="why">'+why+'</div>':'') + '</div>';
+  return f.firstChild;
+}
+function showNote(){ var n=document.getElementById('note'); if(n) n.style.display='block'; }
+
+function gradePick(i){
+  if (cur.answered) return;
+  var it = topicLabel(view.topic).items[view.idx];
+  var ok = it.o[i][2];
+  cur.answered = true; cur.picked = i;
+  var opts = document.querySelectorAll('.opt');
+  opts.forEach(function(el, j){
+    el.classList.remove('sel');
+    var m = el.querySelector('.m');
+    if (it.o[j][2]) { el.classList.add('ok'); m.textContent = '✓'; }
+    else if (j === i) { el.classList.add('bad'); m.textContent = '✗'; }
+    else el.classList.add('dim');
+  });
+  var st = S.s[it.id] || {tries:0}; st.tries = (st.tries||0)+1; st.ok = !!ok; S.s[it.id]=st;
+  if (!ok && !S.star[it.id]) { S.star[it.id]=1; var sb=document.querySelector('.star'); if(sb){sb.classList.add('on');sb.textContent='★';} }
+  save();
+  if (ok) {
+    fbBox('good','صح ✓','');
+  } else {
+    var correct = it.o.filter(function(o){ return o[2]; })[0];
+    fbBox('bad','غلط ✗','الإجابة الصح: ' + correct[0] + ') ' + esc(correct[1]) + ' — اتعلّم عليها ★');
+  }
+  showNote();
+  renderHeader();
+  if (ok) setTimeout(function(){ if (view.name==='topic') next(); }, 620);
+}
+
+function gradeCasePick(si, oi){
+  if (cur.caseDone) return;
+  var it = topicLabel(view.topic).items[view.idx];
+  if (!cur.caseSel) cur.caseSel = {};
+  if (cur.caseSel[si] !== undefined) return;
+  cur.caseSel[si] = oi;
+  var box = document.querySelector('.opts[data-sub="'+si+'"]');
+  var ok = it.subs[si].o[oi][2];
+  [].forEach.call(box.querySelectorAll('.opt'), function(el, j){
+    var m = el.querySelector('.m');
+    if (it.subs[si].o[j][2]) { el.classList.add('ok'); m.textContent='✓'; }
+    else if (j === oi) { el.classList.add('bad'); m.textContent='✗'; }
+    else el.classList.add('dim');
+  });
+  if (Object.keys(cur.caseSel).length < it.subs.length) return;
+  cur.caseDone = true; cur.answered = true;
+  var right = 0;
+  it.subs.forEach(function(sb, i){ if (sb.o[cur.caseSel[i]][2]) right++; });
+  var allok = right === it.subs.length;
+  var st = S.s[it.id] || {tries:0}; st.tries=(st.tries||0)+1; st.ok=allok; S.s[it.id]=st;
+  if (!allok && !S.star[it.id]) { S.star[it.id]=1; var sb2=document.querySelector('.star'); if(sb2){sb2.classList.add('on');sb2.textContent='★';} }
+  save();
+  fbBox(allok?'good':'bad', allok? 'صح ✓ كل الأجزاء مظبوطة' : ('غلط ✗ — '+num(right)+' من '+num(it.subs.length)+' جزء صح'),
+        allok? '' : 'الأجزاء الغلط معلّمة بالأحمر، والسؤال اتعلّم عليه ★');
+  showNote(); renderHeader();
+}
+
+function gradeMatch(){
+  var it = topicLabel(view.topic).items[view.idx];
+  var sels = document.querySelectorAll('.mrow select');
+  var filled = 0, right = 0;
+  it.rows.forEach(function(r, i){
+    var v = sels[i].value; if (v) filled++;
+    var rowEl = document.querySelector('.mrow[data-row="'+i+'"]');
+    var old = rowEl.querySelector('.mkey'); if (old) old.remove();
+    rowEl.classList.remove('ok','bad');
+    if (v) {
+      if (v === r.ans) { right++; rowEl.classList.add('ok'); }
+      else {
+        rowEl.classList.add('bad');
+        var opt = it.opts.filter(function(o){ return o[0]===r.ans; })[0];
+        var k = document.createElement('div'); k.className='mkey';
+        k.textContent = 'الصح: ' + r.ans + ') ' + (opt? opt[1]:'');
+        rowEl.appendChild(k);
+      }
+    }
+  });
+  if (filled < it.rows.length) { fbBox('','لسه فيه '+ (it.rows.length-filled) +' من غير اختيار','اختار حرف لكل عنصر الأول.'); return; }
+  var ok = right === it.rows.length;
+  cur.answered = true;
+  var st = S.s[it.id] || {tries:0}; st.tries=(st.tries||0)+1; st.ok=ok; S.s[it.id]=st;
+  if (!ok && !S.star[it.id]) { S.star[it.id]=1; var sb=document.querySelector('.star'); if(sb){sb.classList.add('on');sb.textContent='★';} }
+  save();
+  fbBox(ok?'good':'bad', ok? 'صح ✓ كل التوصيلات مظبوطة' : ('غلط ✗ — '+num(right)+' من '+num(it.rows.length)+' مظبوط'),
+    ok? '' : 'شوف الصح جنب كل عنصر، والسؤال اتعلّم عليه ★');
+  renderHeader();
+}
+
+function normWords(txt){
+  var STOP = {}; ('a an the and or of in on at to for from by with without within into onto over under is are was were be been being '+
+    'has have had do does did not no than then that which who whom whose this these those it its their they them he she his her '+
+    'as such when while where what how if because due most more less some any all both each other only own same so too very just '+
+    'should would could will can may might must about after before between during through up down out off again further once per '+
+    'also usually commonly mainly typically often especially there here etc eg ie').split(' ').forEach(function(w){STOP[w]=1;});
+  txt = (txt||'').toLowerCase().replace(/[^a-z0-9\s%\-]/g,' ');
+  var out=[], seen={};
+  txt.split(/\s+/).forEach(function(w){
+    w = w.replace(/^-+|-+$/g,'');
+    if (w.length < 3 || STOP[w]) return;
+    if (w.length > 4) {
+      if (/ies$/.test(w)) w = w.slice(0,-3)+'y';
+      else if (/ing$/.test(w) && w.length>6) w = w.slice(0,-3);
+      else if (/ed$/.test(w) && w.length>5) w = w.slice(0,-2);
+      else if (/es$/.test(w) && w.length>5) w = w.slice(0,-2);
+      else if (/s$/.test(w) && !/ss$/.test(w)) w = w.slice(0,-1);
+    }
+    if (!seen[w]) { seen[w]=1; out.push(w); }
+  });
+  return out;
+}
+
+function gradeEssay(){
+  var it = topicLabel(view.topic).items[view.idx];
+  var box = document.getElementById('essay');
+  var txt = (box && box.value || '').trim();
+  if (txt.split(/\s+/).length < 3) { fbBox('','اكتب إجابة أول','محتاج على الأقل كام كلمة أقدر أحكم بيها.'); return; }
+  var words = normWords(txt), set = {};
+  words.forEach(function(w){ set[w]=1; });
+  var covered = 0, rows = [];
+  it.a.forEach(function(b){
+    var hit = 0, need = Math.max(1, Math.ceil(b.k.length * 0.5));
+    b.k.forEach(function(k){ if (set[k]) hit++; });
+    var ok = hit >= need;
+    if (ok) covered++;
+    rows.push({ok:ok, t:b.t, hit:hit, n:b.k.length});
+  });
+  var total = it.a.length;
+  var ratio = total? covered/total : 0;
+  var pass = ratio >= 0.6;
+  cur.answered = true;
+  var st = S.s[it.id] || {tries:0}; st.tries=(st.tries||0)+1; st.ok=pass; S.s[it.id]=st;
+  if (!pass && !S.star[it.id]) { S.star[it.id]=1; var sb=document.querySelector('.star'); if(sb){sb.classList.add('on');sb.textContent='★';} }
+  save();
+  var f = document.getElementById('fb');
+  var list = rows.map(function(r){
+    return '<li><i>'+(r.ok?'✓':'✗')+'</i><span>'+esc(r.t)+'</span></li>';
+  }).join('');
+  f.innerHTML = '<div class="fb '+(pass?'good':'bad')+'">' +
+    '<div>'+(pass? 'إجابتك مغطية المعنى ✓' : 'إجابتك ناقصة ✗') + ' — ' + num(covered) + ' من ' + num(total) + ' نقطة</div>' +
+    '<div class="why">' + (pass? 'المعنى الأساسي موجود.' : 'النقط اللي فاتتك معلّمة ✗ تحت.') + '</div>' +
+    '<ul>' + list + '</ul>' +
+    '<div class="model"><div class="h">MODEL ANSWER</div>' +
+      it.a.map(function(b){ return '<p class="b">'+esc(b.t)+'</p>'; }).join('') + '</div>' +
+    (pass? '' : '<div style="margin-top:8px"><button class="btn ghost" data-act="forceok" style="padding:6px 12px;font-size:11.5px">إجابتي صح بالمعنى</button></div>') +
+    '</div>';
+  renderHeader();
+}
+
+function showPrevCorrect(it){
+  var f = document.getElementById('fb');
+  if (it.ty==='mcq' || it.ty==='tf') {
+    var opts = document.querySelectorAll('.opt');
+    opts.forEach(function(el, j){ if (it.o[j][2]) { el.classList.add('ok'); el.querySelector('.m').textContent='✓'; } });
+    f.innerHTML = '<div class="fb good"><div>جاوبت عليه صح قبل كده ✓</div></div>';
+  } else if (it.ty==='case') {
+    it.subs.forEach(function(sb, si){
+      var box = document.querySelector('.opts[data-sub="'+si+'"]');
+      if (!box) return;
+      [].forEach.call(box.querySelectorAll('.opt'), function(el, j){
+        if (sb.o[j][2]) { el.classList.add('ok'); el.querySelector('.m').textContent='✓'; }
+      });
+    });
+    f.innerHTML = '<div class="fb good"><div>جاوبت عليه صح قبل كده ✓</div></div>';
+  } else if (it.ty==='match') {
+    var sels = document.querySelectorAll('.mrow select');
+    it.rows.forEach(function(r,i){ if (sels[i]) { sels[i].value = r.ans; document.querySelector('.mrow[data-row="'+i+'"]').classList.add('ok'); } });
+    f.innerHTML = '<div class="fb good"><div>حلّيته صح قبل كده ✓ — التوصيلات ظاهرة</div></div>';
+  } else {
+    f.innerHTML = '<div class="fb good"><div>جاوبت عليه صح قبل كده ✓</div>' +
+      '<div class="model"><div class="h">MODEL ANSWER</div>' +
+      it.a.map(function(b){ return '<p class="b">'+esc(b.t)+'</p>'; }).join('') + '</div></div>';
+  }
+  if (it.note) showNote();
+}
+
+function next(){
+  var t = topicLabel(view.topic);
+  if (view.idx < t.items.length - 1) { view.idx++; S.pos[view.topic] = view.idx; save(); renderTopic(); }
+  else { S.pos[view.topic] = 0; save(); view.name='summary'; view.sumTopic=view.topic; renderAll(); }
+}
+
+function renderSummary(){
+  var t = topicLabel(view.sumTopic || view.topic);
+  var m = document.getElementById('main');
+  var w = topicWeight(t), d = topicDone(t), p = w? Math.round(d/w*100):0;
+  var wrongHere = t.items.filter(function(it){ var st=S.s[it.id]; return st && !st.ok; });
+  var html = '<div class="band"><span class="sl l">///</span><h1 style="font-family:var(--rq);font-size:19px">خلصت '+esc(t.ar)+'</h1>' +
+    '<p>'+esc(t.short)+'</p><span class="sl r">///</span></div>' +
+    '<div class="sub"><span>صح '+num(d)+' من '+num(w)+'</span><span class="num">'+p+'%</span></div>' +
+    '<div class="bar"><i style="width:'+p+'%"></i></div>';
+  if (!wrongHere.length) {
+    html += '<div class="empty">مفيش ولا غلطة في الموضوع ده.<br>عاش 👌</div>';
+  } else {
+    html += '<div style="margin:14px 2px 6px;font-family:var(--fd);font-size:10px;letter-spacing:.14em;color:var(--mut)">اللي غلطت فيه هنا · '+wrongHere.length+'</div>';
+    wrongHere.forEach(function(c){
+      var sub = '';
+      if (c.ty==='mcq' || c.ty==='tf') { var r=c.o.filter(function(o){return o[2];})[0]; sub='<div class="ans">الصح: <b>'+r[0]+') '+esc(r[1])+'</b></div>'; }
+      html += '<div class="lrow" data-act="jump" data-t="'+c._t+'" data-i="'+c._i+'">' +
+        '<div class="top"><span class="tag '+c.ty+'">'+typeLabel(c.ty)+'</span><span class="qid">'+esc(c.id)+'</span></div>' +
+        '<div class="qq">'+esc(c.ty==='match'? ('Matching — '+c.q) : c.q)+'</div>'+sub+'</div>';
+    });
+  }
+  html += '<div style="display:flex;gap:8px;margin-top:14px">' +
+    '<button class="btn" data-act="wrong" style="flex:1">صفحة الأخطاء ('+wrongList().length+')</button>' +
+    '<button class="btn ghost" data-act="home" style="flex:0 0 auto">الموضوعات</button></div>';
+  html += '<div class="foot-note" style="padding-top:12px"><span class="num">'+doneWeight()+' / '+TOTALW+'</span> على مستوى البنك</div>';
+  m.innerHTML = html; m.scrollTop = 0;
+}
+function prev(){ if (view.idx>0){ view.idx--; S.pos[view.topic]=view.idx; save(); renderTopic(); } }
+
+/* ---------- lists ---------- */
+function renderList(kind){
+  var m = document.getElementById('main');
+  var list = kind==='wrong'? wrongList() : starList();
+  var html = '<div class="band"><span class="sl l">///</span><h1>'+(kind==='wrong'?'صفحة الأخطاء':'الأسئلة المعلّمة')+'</h1>' +
+    '<p>'+(kind==='wrong'? 'كل سؤال غلط، في كل الموضوعات' : 'الأسئلة اللي علّمتها بنجمة')+'</p><span class="sl r">///</span></div>';
+  if (!list.length) {
+    html += '<div class="empty">'+(kind==='wrong'? 'مفيش أخطاء لحد الآن.<br>حلّ الأسئلة وهتتجمع هنا لوحدها.' : 'مفيش أسئلة معلّمة.<br>دوس ☆ على أي سؤال تحبه.')+'</div>';
+  } else {
+    list.forEach(function(c){
+      var t = topicLabel(c._t);
+      var st = S.s[c.id] || {};
+      var sub = '';
+      if (kind==='wrong') {
+        if (c.ty==='mcq' || c.ty==='tf') {
+          var right = c.o.filter(function(o){return o[2];})[0];
+          sub = '<div class="ans">الصح: <b>'+right[0]+') '+esc(right[1])+'</b></div>';
+        } else if (c.ty==='match') sub = '<div class="ans">توصيل — '+c.rows.length+' عناصر</div>';
+        else sub = '<div class="ans">مقالي — اتعلّم عليه عشان تراجعه</div>';
+      }
+      html += '<div class="lrow" data-act="jump" data-t="'+c._t+'" data-i="'+c._i+'">' +
+        '<div class="top"><span class="tag '+c.ty+'">'+typeLabel(c.ty)+'</span><span class="qid">'+esc(c.id)+'</span>' +
+        '<span class="qid" style="margin-inline-start:auto">'+esc(t.ar)+'</span></div>' +
+        '<div class="qq">'+esc(c.ty==='match'? ('Matching — '+c.q) : c.q)+'</div>' + sub + '</div>';
+    });
+  }
+  html += '<div class="foot-note" style="padding-top:12px">'+num(list.length)+' سؤال</div>';
+  m.innerHTML = html;
+  m.scrollTop = 0;
+}
+
+/* ---------- router ---------- */
+function renderAll(){
+  if (view.name==='home') renderHome();
+  else if (view.name==='topic') renderTopic();
+  else if (view.name==='summary') renderSummary();
+  else renderList(view.name);
+  renderHeader(); renderFooter();
+}
+
+document.addEventListener('click', function(e){
+  var el = e.target.closest('[data-act]');
+  if (!el) return;
+  var act = el.getAttribute('data-act');
+  if (act==='open') { view.name='topic'; view.topic=+el.getAttribute('data-t'); view.idx=S.pos[view.topic]||0;
+    var t=topicLabel(view.topic); if (view.idx>=t.items.length) view.idx=0;
+    renderTopic(); }
+  else if (act==='home') { view.name='home'; renderAll(); }
+  else if (act==='wrong') { view.name='wrong'; renderAll(); }
+  else if (act==='stars') { view.name='stars'; renderAll(); }
+  else if (act==='jump') { view.name='topic'; view.topic=+el.getAttribute('data-t'); view.idx=+el.getAttribute('data-i'); renderTopic(); }
+  else if (act==='pick') { gradePick(+el.getAttribute('data-i')); }
+  else if (act==='casepick') { gradeCasePick(+el.getAttribute('data-s'), +el.getAttribute('data-i')); }
+  else if (act==='checkmatch') { gradeMatch(); }
+  else if (act==='checkessay') { gradeEssay(); }
+  else if (act==='forceok') {
+    var it = topicLabel(view.topic).items[view.idx];
+    S.s[it.id] = {ok:true, tries:(S.s[it.id]||{}).tries||1}; save();
+    fbBox('good','تم اعتبارها صح ✓','اتشالت من صفحة الأخطاء.'); renderHeader();
+  }
+  else if (act==='star') {
+    var it2 = topicLabel(view.topic).items[view.idx];
+    if (S.star[it2.id]) delete S.star[it2.id]; else S.star[it2.id]=1;
+    save(); renderTopic();
+  }
+  else if (act==='next') { next(); }
+  else if (act==='prev') { prev(); }
+  else if (act==='reset') {
+    if (confirm('تصفير كل التقدم والنجوم؟')) { S={s:{},star:{},pos:{}}; save(); renderAll(); }
+  }
+});
+document.addEventListener('change', function(e){
+  if (e.target.matches('select[data-act="sel"]')) { /* visual only */ }
+});
+document.addEventListener('keydown', function(e){
+  if (view.name!=='topic') return;
+  if (e.key==='Enter' && (e.target.id==='essay') && e.metaKey) gradeEssay();
+});
+renderAll();
+})();
+</script>
+</body>
+</html>
