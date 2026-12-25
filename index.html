@@ -17,8 +17,8 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
 body{background:var(--cream);color:var(--ink);font-family:var(--qs);font-size:15px;
-  padding:8px;overscroll-behavior:none}
-#frame{position:relative;min-height:calc(100dvh - 16px);border:1px solid var(--ink);border-radius:16px;
+  padding:8px;height:100dvh;overflow:hidden;overscroll-behavior:none}
+#frame{position:relative;height:calc(100dvh - 16px);border:1px solid var(--ink);border-radius:16px;
   display:flex;flex-direction:column;overflow:hidden;background:var(--cream)}
 /* header */
 header{display:flex;align-items:center;gap:8px;padding:9px 12px 8px;border-bottom:1px solid var(--rule);flex:0 0 auto}
@@ -30,8 +30,9 @@ header{display:flex;align-items:center;gap:8px;padding:9px 12px 8px;border-botto
   padding:4px 9px;font-family:var(--fd);font-size:11px;color:var(--mut);background:transparent;cursor:pointer}
 .chip.on{border-color:var(--ink);color:var(--ink)}
 .chip b{font-weight:600;color:var(--ink)}
+.num{direction:ltr;unicode-bidi:isolate;display:inline-block}
 /* scroll area */
-main{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 12px 4px}
+main{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 12px 4px}
 main.tight{padding:10px 12px 2px;overflow-y:auto}
 /* home */
 .band{position:relative;background:var(--purp);border:1px solid var(--ink);border-radius:999px;
@@ -83,12 +84,12 @@ main.tight{padding:10px 12px 2px;overflow-y:auto}
 .opt.bad .m{color:var(--bad)}
 .opt.dim{opacity:.5}
 /* matching */
-.mrow{display:flex;gap:8px;align-items:center;border:1px solid var(--rule);border-radius:11px;padding:7px 9px;margin-bottom:7px;background:#fff9}
+.mrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid var(--rule);border-radius:11px;padding:7px 9px;margin-bottom:7px;background:#fff9}
 .mrow .mt{flex:1;min-width:0;direction:ltr;text-align:left;font-size:13.5px;line-height:1.35}
 .mrow select{flex:0 0 62px;font-family:var(--fd);font-size:12px;padding:6px 4px;border-radius:8px;
   border:1px solid var(--rule);background:var(--cream);color:var(--ink);direction:ltr}
 .mrow.ok{border-color:var(--ok);background:#EAF4EE} .mrow.bad{border-color:var(--bad);background:#FBEDEA}
-.mkey{font-size:10.5px;color:var(--ok);margin-top:3px;direction:ltr;text-align:left}
+.mkey{flex:0 0 100%;font-size:10.5px;color:var(--acc);margin-top:1px;direction:ltr;text-align:left}
 .mopt{font-size:11px;color:var(--mut);line-height:1.5;margin:6px 0 9px;padding:8px 10px;border:1px dashed var(--rule);
   border-radius:10px;direction:ltr;text-align:left}
 .mopt b{font-family:var(--fd);color:var(--ink);font-size:10.5px}
@@ -206,8 +207,8 @@ function renderHeader(){
       '<button class="chip'+(wl?' on':'')+'" data-act="wrong">✕ <b>'+wl+'</b></button>';
   } else if (view.name==='topic') {
     var tt = topicLabel(view.topic);
-    mid = '<div class="hspace"></div><div class="chip" style="cursor:default"><b>'+
-      ar(topicDone(tt))+'</b>/'+ar(topicWeight(tt))+'</div>';
+    mid = '<div class="hspace"></div><div class="chip" style="cursor:default"><span class="num"><b>'+
+      ar(topicDone(tt))+'</b> / '+ar(topicWeight(tt))+'</span></div>';
   }
   h.innerHTML = left + mid;
 }
@@ -217,12 +218,12 @@ function renderFooter(){
   var f = document.getElementById('ftr');
   if (view.name !== 'topic') {
     f.innerHTML = '<div class="pos">507 سؤال · ٩ موضوعات</div><div class="sp"></div>' +
-      '<div class="pos">'+doneWeight()+' / '+TOTALW+'</div>';
+      '<div class="pos num">'+doneWeight()+' / '+TOTALW+'</div>';
     return;
   }
   var t = topicLabel(view.topic), n = t.items.length;
   f.innerHTML = '<button class="btn ghost" data-act="prev"'+(view.idx===0?' disabled':'')+'>السابق</button>' +
-    '<div class="pos">'+ar(view.idx+1)+' / '+ar(n)+'</div>' +
+    '<div class="pos num">'+ar(view.idx+1)+' / '+ar(n)+'</div>' +
     '<div class="sp"></div>' +
     '<button class="btn" data-act="next">'+(view.idx===n-1?'إنهاء':'التالي')+'</button>';
 }
@@ -270,7 +271,9 @@ function renderTopic(){
   var m = document.getElementById('main');
   cur = {answered:false, picked:null, sel:{}, res:null};
   var st = cardState(it.id);
-  var html = '<div class="qhead">' +
+  var _w = topicWeight(t), _d = topicDone(t);
+  var html = '<div class="bar purple" style="margin:0 0 10px"><i style="width:'+(_w? (_d/_w*100):0)+'%"></i></div>' +
+    '<div class="qhead">' +
     '<span class="tag '+it.ty+'">'+typeLabel(it.ty)+'</span>' +
     '<span class="qid">'+esc(it.id)+'</span>' +
     '<button class="star'+(S.star[it.id]?' on':'')+'" data-act="star">'+(S.star[it.id]?'★':'☆')+'</button>' +
